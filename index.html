@@ -1,6 +1,116 @@
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WG2VQQ62"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestShop</title>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WG2VQQ62');</script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 30px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .price {
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    button {
+      background-color: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1558b0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG2VQQ62"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header>
+    <h1>TestShop</h1>
+    <div id="cart-info">Корзина: <span id="cart-count">0</span> товаров</div>
+  </header>
+
+  <main>
+    <p>Добро пожаловать в тестовый магазин для проверки аналитики и событий.</p>
+
+    <div class="products">
+      <div class="card">
+        <h3>Кофе молотый</h3>
+        <p>Ароматный помол для утреннего кофе.</p>
+        <div class="price">350 грн</div>
+        <button type="button" onclick="addToCart('Кофе молотый', 350)">В корзину</button>
+      </div>
+
+      <div class="card">
+        <h3>Термокружка</h3>
+        <p>Сохраняет тепло в дороге.</p>
+        <div class="price">620 грн</div>
+        <button type="button" onclick="addToCart('Термокружка', 620)">В корзину</button>
+      </div>
+
+      <div class="card">
+        <h3>Блокнот</h3>
+        <p>Для записей, планов и заметок.</p>
+        <div class="price">210 грн</div>
+        <button type="button" onclick="addToCart('Блокнот', 210)">В корзину</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart(productName, price) {
+      cartCount += 1;
+      document.getElementById('cart-count').textContent = cartCount;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'add_to_cart_test',
+        item_name: productName,
+        item_price: price,
+        cart_total_items: cartCount
+      });
+    }
+  </script>
+</body>
+</html>
